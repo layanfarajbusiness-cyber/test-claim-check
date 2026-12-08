@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/brand.css" />
+    <link rel="stylesheet" href="/app.css" />
+    <title>Review · Test Claim Check</title>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <h1>
+          <a class="brand" href="/"
+            ><img src="/assets/mark.svg" alt="" width="34" height="34" />Test
+            Handoff</a
+          >
+        </h1>
+        <button type="button" class="button" id="sample">Load example</button>
+      </header>
+
+      <div class="workspace">
+        <form class="card source" id="review-form" aria-label="Review inputs">
+          <h2><label for="summary">Handoff source</label></h2>
+
+          <div class="editor" id="editor">
+            <div class="gutter" aria-hidden="true">
+              <div id="line-numbers"></div>
+            </div>
+            <textarea
+              id="summary"
+              rows="12"
+              maxlength="20000"
+              required
+              wrap="off"
+              spellcheck="false"
+              placeholder="Paste a handoff or pull request summary."
+            ></textarea>
+          </div>
+
+          <div class="run-config">
+            <div class="control">
+              <label for="time">Handoff time (UTC)</label>
+              <input
+                id="time"
+                type="text"
+                required
+                spellcheck="false"
+                autocomplete="off"
+                placeholder="2026-01-01T12:01:00Z"
+              />
+            </div>
+            <div class="control">
+              <span class="control-label" id="records-label">Test records</span>
+              <div
+                class="file-picker"
+                role="group"
+                aria-labelledby="records-label"
+              >
+                <button
+                  type="button"
+                  class="button"
+                  id="choose-files"
+                  aria-describedby="file-selection"
+                >
+                  Choose files
+                </button>
+                <span id="file-selection" aria-live="polite"
+                  >No records selected</span
+                >
+                <input
+                  id="files"
+                  type="file"
+                  accept=".json,application/json"
+                  multiple
+                  hidden
+                />
+              </div>
+            </div>
+          </div>
+
+          <p class="error" id="form-error" role="alert" hidden></p>
+          <div class="source-actions">
+            <p>Source and records stay in this tab.</p>
+            <button type="submit" class="button button-orange">
+              Run review
+            </button>
+          </div>
+        </form>
+
+        <section class="card review" aria-labelledby="report-title">
+          <div class="report-heading">
+            <h2 id="report-title" tabindex="-1">Findings</h2>
+            <output id="result-count" aria-live="polite"></output>
+          </div>
+          <div
+            class="filters"
+            aria-label="Filter findings"
+            role="group"
+            id="filters"
+            hidden
+          >
+            <button
+              type="button"
+              class="button"
+              id="filter-all"
+              aria-pressed="true"
+              aria-controls="results"
+            >
+              All findings
+            </button>
+            <button
+              type="button"
+              class="button"
+              id="filter-review"
+              aria-pressed="false"
+              aria-controls="results"
+            >
+              Needs review
+            </button>
+          </div>
+          <div class="empty" id="empty">
+            <h3 id="empty-title">No findings yet</h3>
+            <p id="empty-note">
+              Add a handoff and its test records, then run a review.
+            </p>
+          </div>
+          <ol id="results" class="results" hidden></ol>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

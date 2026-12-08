@@ -1,0 +1,98 @@
+@font-face {
+  font-family: Geist;
+  src: url('/assets/geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/assets/geist-mono.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  font:
+    15px/1.5 Geist,
+    system-ui,
+    sans-serif;
+  color: #191919;
+  background: #fff;
+  color-scheme: light;
+  --ink: #191919;
+  --muted: #585b62;
+  --rule: #dcdddf;
+  --orange: #ff6428;
+  --mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 680;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.brand img {
+  display: block;
+  flex-shrink: 0;
+}
+:focus-visible {
+  outline: 2px solid #954020;
+  outline-offset: 4px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 41px;
+  padding: 8px 14px;
+  border: 1px solid #c2c3c6;
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  font:
+    620 13px/1.24 Geist,
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+.button:hover {
+  background: #eeeff0;
+  border-color: #9c9fa2;
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.button-dark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+.button-dark:hover {
+  background: #373737;
+  border-color: #373737;
+}
+.button-orange {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #191919;
+}
+.button-orange:hover {
+  background: #ff8353;
+  border-color: #ff8353;
+}

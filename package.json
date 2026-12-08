@@ -1,0 +1,18 @@
+{
+  "name": "test-claim-check",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Check test-pass claims in coding handoffs against the scope, finish time, and exit code of recorded test runs.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "test-claim-check": "./src/cli.js"
+  },
+  "scripts": {
+    "review": "node web/server.js",
+    "test": "node --test"
+  }
+}

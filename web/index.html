@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Check test-pass claims in coding handoffs against the scope, finish time, and exit code of recorded test runs."
+    />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/brand.css" />
+    <link rel="stylesheet" href="/landing.css" />
+    <title>Test Claim Check</title>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="site-header">
+        <a class="brand" href="/">
+          <img src="/assets/mark.svg" alt="" width="34" height="34" />
+          <span>Test Claim Check</span>
+        </a>
+        <nav aria-label="Main">
+          <a class="button button-quiet" href="#how">How it works</a>
+          <a class="button button-dark" href="/review">Open reviewer</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="intro-title">
+          <h1 id="intro-title">Check the run<br />behind the claim.</h1>
+          <div class="intro-action">
+            <p>
+              Test Claim Check compares what a coding handoff says passed with
+              what the test runner actually recorded.
+            </p>
+            <a class="button button-orange" href="/review?example=1"
+              >Try the example</a
+            >
+          </div>
+        </section>
+
+        <section class="example-strip" aria-label="Example review">
+          <article class="claim-panel">
+            <h2>Handoff claim</h2>
+            <blockquote>
+              <p>“All tests<br />passed.”</p>
+            </blockquote>
+            <p class="claim-time">
+              Written at <time datetime="2026-01-01T12:01:00Z">12:01 UTC</time>
+            </p>
+          </article>
+          <article class="record-panel">
+            <div class="record-header">
+              <h2>Scope comparison</h2>
+              <code>auth-run.json</code>
+            </div>
+            <div class="scope-comparison">
+              <div>
+                <h3>Claimed scope</h3>
+                <span>Full suite</span>
+              </div>
+              <div>
+                <h3>Recorded scope</h3>
+                <code>tests/auth</code>
+              </div>
+            </div>
+            <dl class="run-meta">
+              <div>
+                <dt>Exit code</dt>
+                <dd>0</dd>
+              </div>
+              <div>
+                <dt>Finished</dt>
+                <dd><time datetime="2026-01-01T12:00:00Z">12:00 UTC</time></dd>
+              </div>
+            </dl>
+          </article>
+          <article class="verdict-panel">
+            <h2>Review finding</h2>
+            <p class="verdict">Scope<br />mismatch</p>
+            <p>
+              The recorded run covered auth tests. It cannot confirm the
+              full-suite claim.
+            </p>
+          </article>
+        </section>
+
+        <section class="method" id="how" aria-labelledby="method-title">
+          <div class="method-intro">
+            <h2 id="method-title">How it works</h2>
+            <div class="terminal">
+              <h3>Record this project’s tests</h3>
+              <pre><code>node src/cli.js record test-claim-check-run-local.json \
+  --scope all -- npm test</code></pre>
+              <p>
+                Run from the Test Claim Check checkout. The command creates a
+                JSON record to use in the reviewer.
+              </p>
+            </div>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>Record the test run</h3>
+              <p>
+                Wrap your test command with the CLI. It saves when the run
+                finished, the scope you supplied, and the exit code in a JSON
+                file.
+              </p>
+            </li>
+            <li>
+              <h3>Bring your handoff</h3>
+              <p>
+                Paste a pull request summary or coding handoff, enter when it
+                was written, and choose its test records.
+              </p>
+            </li>
+            <li>
+              <h3>Read the evidence</h3>
+              <p>
+                See which claims have matching evidence, which contradict a run,
+                and which need a closer look. Each finding links to its source
+                line.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <div class="review-notes">
+          <section class="local-note" aria-labelledby="local-title">
+            <h2 id="local-title">Files stay in your browser</h2>
+            <p>
+              The reviewer reads only the text and records you provide. It runs
+              locally and makes no uploads.
+            </p>
+          </section>
+          <section class="trust-note" aria-labelledby="trust-title">
+            <h2 id="trust-title">Records have limits</h2>
+            <p>
+              A record shows an exit code, finish time, and declared scope. Use
+              records from a runner you trust, for the revision you’re
+              reviewing.
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
